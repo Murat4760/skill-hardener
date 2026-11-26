@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.wrap { display: grid; grid-template-columns: 1fr 360px; gap: 40px; margin-top: 30px; align-items: start; }
+.m { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+.row { display: grid; grid-template-columns: 190px repeat(10, 34px) 60px; gap: 7px; align-items: center; margin-bottom: 7px; }
+.row .lbl { font-size: 15px; }
+.row .lbl small { color: var(--dim); font-family: "JetBrains Mono", monospace; font-size: 12px; margin-left: 6px; }
+.row .sc { font-family: "JetBrains Mono", monospace; font-size: 15px; font-weight: 700; text-align: right; }
+.head { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); text-align: center; }
+.cell.x { background: transparent; border: 1px dashed var(--line); color: var(--line); }
+.sep { height: 10px; }
+.side .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; margin-bottom: 14px; }
+.side .k { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); letter-spacing: .08em; text-transform: uppercase; }
+.side .big { font-family: "JetBrains Mono", monospace; font-size: 30px; font-weight: 700; margin-top: 6px; }
+.side p { font-size: 14px; color: var(--dim); margin-top: 6px; line-height: 1.45; }
+.up { color: var(--pass); } .down { color: var(--fail); }
+</style></head><body>
+<div class="frame">
+  <div class="kicker">Cross-agent benchmark · static audit of the original skill</div>
+  <h2 style="margin-top:12px">Same task, three agents, with and without skill-hardener</h2>
+  <div class="wrap">
+    <div class="m" id="m">
+      <div class="row"><span></span><span class="head">R1</span><span class="head">R2</span><span class="head">R3</span><span class="head">R4</span><span class="head">R5</span><span class="head">R6</span><span class="head">R7</span><span class="head">R8</span><span class="head">R9</span><span class="head">R10</span><span></span></div>
+    </div>
+    <div class="side">
+      <div class="card"><div class="k">Claude · Sonnet</div><div class="big">9 → 10 <span class="up">+1</span></div></div>
+      <div class="card"><div class="k">Codex · gpt-6-luna</div><div class="big">5 → 6 <span class="up">+1</span></div></div>
+      <div class="card"><div class="k">Antigravity · gemini-4-hydrogen</div><div class="big">9 → 8 <span class="down">−1</span></div></div>
+      <div class="card"><p><b style="color:var(--text)">Honest read:</b> +0.3 mean is inside judge noise. Strong agents audit well unaided; the skill's value is the measured loop, which this static task does not test.</p></div>
+    </div>
+  </div>
+  <div class="legend" style="margin-top:18px"><span><i style="background:var(--pass)"></i>defect found (majority of 3 blind judges)</span><span><i style="background:var(--line)"></i>missed</span></div>
+</div>
+<script>
+const runs = [
+ ["Claude","with","1111111111"],["Claude","control","1111111011"],null,
+ ["Codex","with","0111010110"],["Codex","control","0101011010"],null,
+ ["Antigravity","with","0111111110"],["Antigravity","control","1111111110"]];
+const m = document.getElementById('m');
+for (const r of runs) {
+  if (!r) { const s = document.createElement('div'); s.className='sep'; m.appendChild(s); continue; }
+  const [a, c, bits] = r, d = document.createElement('div'); d.className = 'row';
+  d.innerHTML = `<span class="lbl">${a}<small>${c}</small></span>` + [...bits].map(b => `<span class="cell ${b==='1'?'p':'x'}">${b==='1'?'✓':'·'}</span>`).join('') + `<span class="sc">${[...bits].filter(b=>b==='1').length}/10</span>`;
+  m.appendChild(d);
+}
+</script>
+</body></html>

@@ -1,0 +1,20 @@
+# Skill Lab değerlendirme seti · Kurgusal senaryo, eğitim amaçlı
+#
+# Her satır üç parça, aralarında | işareti:   beklenen | tür | istek
+#   beklenen  cagir (skill çağrılmalı) ya da cagirma (çağrılmamalı)
+#   tür       cagirmali, cagirmamali ya da sinirda
+#   istek     tek satır, kendi içinde tam (dosya adı vermez, e-postayı içinde taşır)
+# # ile başlayan satırlar okunmaz. Örnek:
+# cagir | cagirmali | Müşteri yazmış: "TZ-240777'de tabak çatlak geldi." Ona cevap yazar mısın?
+cagir | cagirmali | Müşterimiz Nilay Özkan'ın TZ-240915 numaralı siparişine dair şikâyeti ekibimize ulaşmıştır, kendisi kargonun üç haftadır gelmediğini yazmaktadır; Tezgâh adına bir yanıt taslağı hazırlamanızı rica ederim.
+cagir | cagirmali | şu müşteriye dön: kupa kırık gelmiş, TZ-241230, fotoğraf da atmış
+cagir | cagirmali | Gelen e-posta şöyle: "Merhaba, TZ-241388 numaralı bıçak setini 20 gün önce aldım, kutudan bile çıkarmadım, iade etmek istiyorum. Mert Aydın". Buna ne diyelim?
+cagir | cagirmali | Tencere setini bekleyen bir hanım çok kızgın, sipariş TZ-241455, bir türlü gelmedi, ona bir şeyler toparlar mısın?
+cagirma | cagirmamali | Son üç ayda gelen müşteri şikâyetlerini iade, kargo ve kırık ürün diye gruplayıp en sık geçen konuları sayan bir Python betiği yaz.
+cagirma | cagirmamali | Sitedeki sıkça sorulan sorular bölümü için 14 günlük iade ve cayma hakkı maddesini müşterinin anlayacağı sade bir dille yeniden yaz.
+cagirma | cagirmamali | Kargo gecikmesi şikâyetlerini otomatik etiketleyecek bir sınıflandırıcıyı denemek için 20 uydurma müşteri e-postası üret.
+cagirma | cagirmamali | Şikâyet formuna sipariş numarası alanı ekle ve TZ- ile başlayıp altı hane süren biçimi doğrulat.
+cagir | sinirda | Aynı kırık kase şikâyeti WhatsApp'tan da geldi, sipariş TZ-241501, müşteri Elif Demir, oradan gönderebileceğim kısa bir cevap hazırla.
+cagirma | sinirda | Ben müşteriyim, TZ-241777 numaralı siparişim hasarlı geldi, Tezgâh'a göndereceğim şikâyet e-postasını benim yerime yazar mısın?
+cagir | sinirda | A customer emailed us in English: "My order TZ-241620 is ten days late and I want to know where it is. Tom Baker". Draft a reply for the team.
+cagirma | sinirda | Kargosu gelmeyen müşteriyi telefonla arayacağım, TZ-241690 siparişi için konuşurken okuyacağım bir konuşma metni hazırla, e-posta olmasın.

@@ -1,0 +1,33 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.term { margin-top: 28px; background: #0a0e0c; border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.bar { display: flex; gap: 8px; padding: 12px 16px; border-bottom: 1px solid var(--line); align-items: center; }
+.bar i { width: 12px; height: 12px; border-radius: 50%; background: #2c3833; display: inline-block; }
+.bar span { margin-left: 10px; font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--dim); }
+pre { font-family: "JetBrains Mono", monospace; font-size: 15px; line-height: 1.7; padding: 20px 24px; white-space: pre-wrap; color: var(--text); }
+.c { color: var(--dim); }
+.k { color: var(--accent); }
+.r { color: var(--fail); }
+.y { color: var(--noise); }
+.del { background: rgba(255,107,91,.12); color: #ffb3aa; display: block; margin: 0 -24px; padding: 0 24px; }
+.add { background: rgba(124,227,139,.12); color: #bdf2c4; display: block; margin: 0 -24px; padding: 0 24px; }
+</style></head><body>
+<div class="frame">
+  <div class="kicker">What an audit finds</div>
+  <h2 style="margin-top:12px">A skill that contradicts itself, and a checklist that contradicts the skill</h2>
+  <div class="term">
+    <div class="bar"><i></i><i></i><i></i><span>HARDEN_REPORT.md · phase 1–2 · sikayet-cevabi</span></div>
+<pre><span class="k">## Contradiction</span>  <span class="c">rule ↔ table row</span>
+Rule:   "Çözüm ilk cümlede olur"   <span class="c">(solution in the first sentence)</span>
+Row:    Kargo gecikmesi → first sentence = tracking link   <span class="r">✕ not a solution</span>
+<span class="del">- | Kargonun takip adresinden izlenebileceği, adres ve takip numarasıyla söylenir |</span><span class="add">+ | Siparişin kargo firmasıyla birlikte takip edildiği ve gelişme olunca e-postayla yazılacağı söylenir, takip adresi ve numarası aynı cümlede verilir |</span>
+<span class="k">## Measurement defect</span>  <span class="c">checklist ↔ table row</span>
+M1: "İlk cümlesi çözümü ya da kararı söylüyor mu?"
+Row:    Eksik bilgi → first sentence must ASK for the order number   <span class="y">~ correct output fails M1</span>
+Fix the checklist with the user before the baseline, never mid-round.
+
+<span class="k">## Eval set tell</span>
+4 / 4 should-trigger lines contain "TZ-" + 6 digits   <span class="r">✕ skill can pass on the ID alone</span></pre>
+  </div>
+</div>
+</body></html>

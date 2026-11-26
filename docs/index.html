@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>skill-hardener</title>
+<meta name="description" content="An agent skill that hardens other agent skills: audit, eval set, blind judges, one change per round, hold-out.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root { --ink:#0e1311; --panel:#151c19; --line:#24302b; --text:#e8efe9; --dim:#8a9a91; --accent:#7ce38b; }
+:root:not([data-theme="light"]) { color-scheme: dark; }
+@media (prefers-color-scheme: light) { :root:not([data-theme="dark"]) { --ink:#f5f7f4; --panel:#ffffff; --line:#dde4df; --text:#101613; --dim:#55645c; --accent:#1f8a3b; color-scheme: light; } }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--ink); color:var(--text); font:17px/1.6 Inter, system-ui, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 48px 16px 96px; }
+.kicker { font-family:"JetBrains Mono",monospace; color:var(--accent); letter-spacing:.14em; text-transform:uppercase; font-size:13px; }
+h1 { font-size: clamp(40px, 8vw, 72px); line-height:1; letter-spacing:-.03em; margin:14px 0 18px; font-weight:800; }
+h1 span { color:var(--accent); }
+h2 { font-size: 28px; letter-spacing:-.02em; margin: 64px 0 12px; }
+p.lead { font-size: 21px; max-width: 720px; }
+p { color: var(--dim); max-width: 760px; }
+p strong, li strong { color: var(--text); }
+img { width:100%; border-radius:14px; border:1px solid var(--line); display:block; margin: 22px 0; }
+.btns { display:flex; gap:12px; flex-wrap:wrap; margin-top: 26px; }
+.btn { font-family:"JetBrains Mono",monospace; font-size:14px; padding:12px 16px; border-radius:10px; border:1px solid var(--line); color:var(--text); text-decoration:none; background:var(--panel); }
+.btn.primary { background: var(--accent); color: #0e1311; border-color: var(--accent); font-weight:700; }
+pre { background:var(--panel); border:1px solid var(--line); border-radius:12px; padding:16px 18px; overflow-x:auto; font:14px/1.6 "JetBrains Mono",monospace; color:var(--text); }
+.grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap:14px; margin-top: 18px; }
+.card { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:18px; }
+.card b { display:block; font-family:"JetBrains Mono",monospace; color:var(--accent); font-size:13px; }
+.card h3 { margin:8px 0 6px; font-size:18px; }
+.card p { margin:0; font-size:15px; }
+footer { margin-top: 72px; color: var(--dim); font-size: 14px; border-top:1px solid var(--line); padding-top: 18px; }
+a { color: var(--accent); }
+</style>
+</head>
+<body>
+<main>
+  <div class="kicker">Agent skill · eval harness · MIT</div>
+  <h1>skill<span>-</span>hardener</h1>
+  <p class="lead">An agent skill that hardens other agent skills. It measures whether your SKILL.md actually got better.</p>
+  <p>Audit, an eval set designed to break the skill, 3 blind judges per output, one change per round, and a hold-out set the skill never sees. Works with Claude Code, Codex CLI and Antigravity.</p>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/Murat4760/skill-hardener">View on GitHub</a>
+    <a class="btn" href="https://github.com/Murat4760/skill-hardener/tree/main/examples/sikayet-cevabi">Worked example</a>
+    <a class="btn" href="https://github.com/Murat4760/skill-hardener/tree/main/benchmarks/cross-agent">Cross-agent benchmark</a>
+  </div>
+
+  <img src="assets/hero.png" alt="Eval grid: 8 drafts by 5 checklist items, 36 of 40 passing">
+
+  <h2>The loop</h2>
+  <p>Only phase 5 touches the skill. Everything else exists so you can tell a real gain from noise.</p>
+  <img src="assets/loop.png" alt="Six phases: static audit, eval set, baseline, hold-out, one change, verify">
+
+  <div class="grid">
+    <div class="card"><b>NOISE FLOOR</b><h3>3 judges per output</h3><p>One judge per output scored identical texts differently. Majority of three, and a measured noise floor.</p></div>
+    <div class="card"><b>MEASUREMENT DEFECTS</b><h3>Audit the checklist too</h3><p>A checklist item that fails a correct output is a bug in the test, not the skill. Fixed before the baseline.</p></div>
+    <div class="card"><b>OVERFITTING</b><h3>Hold-out, run once</h3><p>Unseen lines written before any edit. If the hold-out score drops, the edits were phrase-specific.</p></div>
+  </div>
+
+  <h2>What an audit finds</h2>
+  <img src="assets/audit.png" alt="Audit excerpt showing a contradiction, a measurement defect and an eval-set tell">
+
+  <h2>Worked example</h2>
+  <p>A Turkish customer-support skill, hardened end to end. <strong>The chart is honest:</strong> the middle jump is a checklist fix, the one skill edit landed inside the noise band, and the hold-out matched the visible set.</p>
+  <img src="assets/rounds.png" alt="Average checklist score per draft across rounds and hold-out">
+
+  <h2>Cross-agent benchmark</h2><p>Claude 9→10, Codex 5→6, Antigravity 9→8 with the skill. +0.3 mean is inside judge noise; strong agents audit well unaided.</p><img src="assets/benchmark.png" alt="Cross-agent benchmark grid">
+
+  <h2>Install</h2>
+<pre>git clone https://github.com/Murat4760/skill-hardener.git
+cp -r skill-hardener/skills/skill-hardener ~/.claude/skills/   # Claude Code
+cp -r skill-hardener/skills/skill-hardener ~/.codex/skills/    # Codex CLI</pre>
+  <p>Then, in a session in your project: <code>harden the skill in .claude/skills/my-skill</code></p>
+
+  <footer>MIT License · Worked example from the Skill Lab workshop, Claude Community Istanbul, 26 November 2026 · fictional shop and customers.</footer>
+</main>
+</body>
+</html>

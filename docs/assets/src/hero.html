@@ -1,0 +1,43 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.wrap { display: grid; grid-template-columns: 1fr 470px; gap: 56px; align-items: center; height: 448px; }
+h1 span { color: var(--accent); }
+.tag { margin-top: 22px; font-size: 24px; line-height: 1.4; color: var(--text); max-width: 600px; }
+.sub { margin-top: 18px; max-width: 600px; }
+.chips { display: flex; gap: 10px; margin-top: 30px; }
+.chip { font-family: "JetBrains Mono", monospace; font-size: 14px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 999px; color: var(--dim); background: var(--panel); }
+.board { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; }
+.board h3 { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--dim); font-weight: 500; letter-spacing: .08em; text-transform: uppercase; margin-bottom: 16px; display:flex; justify-content: space-between; }
+.board h3 b { color: var(--text); font-weight: 700; }
+.row { display: grid; grid-template-columns: 84px repeat(5, 34px) 1fr; gap: 8px; align-items: center; margin-bottom: 8px; }
+.row .lbl { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--dim); }
+.row .sc { font-family: "JetBrains Mono", monospace; font-size: 14px; text-align: right; color: var(--text); }
+.head { font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--dim); text-align: center; }
+.board .legend { margin-top: 14px; }
+</style></head><body>
+<div class="frame"><div class="wrap">
+  <div>
+    <div class="kicker">Agent skill · eval harness</div>
+    <h1 style="margin-top:18px">skill<span>-</span>hardener</h1>
+    <p class="tag">Stop guessing whether your SKILL.md got better. Measure it.</p>
+    <p class="sub">Audit, eval set, 3 blind judges per output, one change per round, and a hold-out set the skill never sees.</p>
+    <div class="chips"><span class="chip">Claude Code</span><span class="chip">Codex CLI</span><span class="chip">Antigravity</span><span class="chip">MIT</span></div>
+  </div>
+  <div class="board" id="b">
+    <h3><span>sikayet-cevabi · round 1</span><b>36 / 40</b></h3>
+    <div class="row"><span></span><span class="head">M1</span><span class="head">M2</span><span class="head">M3</span><span class="head">M4</span><span class="head">M5</span><span></span></div>
+  </div>
+</div></div>
+<script>
+const rows = [["draft 01","fpppp"],["draft 02","ppppp"],["draft 03","fpppp"],["draft 04","fpppp"],["draft 09","ppppp"],["draft 11","ppppp"],["draft 13","ppppp"],["draft 16","pppnp"]];
+const b = document.getElementById('b');
+for (const [l, s] of rows) {
+  const r = document.createElement('div'); r.className = 'row';
+  r.innerHTML = `<span class="lbl">${l}</span>` + [...s].map(c => `<span class="cell ${c}">${c==='p'?'✓':c==='f'?'✕':'~'}</span>`).join('') + `<span class="sc">${[...s].filter(c=>c==='p').length}/5</span>`;
+  b.appendChild(r);
+}
+const lg = document.createElement('div'); lg.className = 'legend';
+lg.innerHTML = '<span><i style="background:var(--pass)"></i>pass</span><span><i style="background:var(--fail)"></i>fail</span><span><i style="background:var(--noise)"></i>judge noise</span>';
+b.appendChild(lg);
+</script>
+</body></html>

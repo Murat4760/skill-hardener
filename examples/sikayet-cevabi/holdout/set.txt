@@ -1,0 +1,12 @@
+# Hold-out seti. Son turdan önce çalıştırılmaz, içeriğine bakılmaz. (skill-hardener Faz 4)
+# Not: gizli/ klasörü etkinlikteki gizli set için ayrıldı, bu yüzden holdout/ kullanıldı.
+cagir | cagirmali | Kızım bardak setinin yarısı kırık geldi diye mail atmış, imza Zeynep Yalçın, sipariş TZ-242010. Tezgâh olarak ne yazalım?
+cagir | cagirmali | Yanlış renk gönderilmiş, mavi istemiş yeşil gelmiş diyen müşteriye dönüş lazım, adı Cem.
+cagir | cagirmali | Müşteri hizmetleri kutusuna düşen şu mesaja ekip adına yanıt hazırla: "Dün teslim aldım ama fikrim değişti, iade edebilir miyim? Ayla"
+cagir | sinirda | Müşteri kızgın, "bu hizmetle bir daha alışveriş yapmam" diyor, TZ-242090 siparişi hâlâ yolda değil. Sakinleştirici bir mail çıkarır mısın?
+cagir | sinirda | Mailde şöyle yazıyor: "Aldığım ütü iki gündür açılmıyor, kutusuna da hiç dokunmadım. Burak". Bunu cevaplayabilir misin?
+cagirma | cagirmamali | Şikâyet cevabı şablonlarımızın dil bilgisi hatalarını düzeltip aynı metni bana geri ver.
+cagirma | cagirmamali | İade politikamızı Instagram'da paylaşılacak üç cümlelik bir gönderiye çevir.
+cagirma | cagirmamali | TZ-242044 siparişi için kargo firmasına gönderilecek bir sorgu e-postası yaz.
+cagirma | cagirmamali | Geçen ayın kırık ürün şikâyetlerini haftalık gruplayan bir Excel formülü öner.
+cagirma | sinirda | Müşteriye gönderdiğimiz şu cevap taslağı politikaya uyuyor mu, kontrol eder misin? (taslak aşağıda, yeniden yazma)

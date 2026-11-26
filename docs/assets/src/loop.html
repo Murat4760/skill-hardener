@@ -1,0 +1,29 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.steps { display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; margin-top: 34px; }
+.step { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 16px; min-height: 196px; }
+.step .n { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); }
+.step h4 { font-size: 19px; margin-top: 10px; font-weight: 700; letter-spacing: -.01em; }
+.step p { font-size: 14px; color: var(--dim); margin-top: 10px; line-height: 1.45; }
+.step.loop { border-color: rgba(124,227,139,.55); box-shadow: 0 0 0 1px rgba(124,227,139,.18) inset; }
+.step.hold { border-style: dashed; }
+.arc { margin-top: 18px; display: grid; grid-template-columns: repeat(6, 1fr); gap: 14px; }
+.arc div { font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--accent); text-align: center; }
+.bar { grid-column: 3 / 6; border: 1.5px solid var(--accent); border-top: none; height: 22px; border-radius: 0 0 12px 12px; position: relative; }
+.bar::after { content: "▲"; position: absolute; left: -7px; top: -14px; color: var(--accent); font-size: 12px; }
+.bar span { position: absolute; left: 50%; transform: translate(-50%, 10px); background: var(--ink); padding: 0 10px; white-space: nowrap; }
+</style></head><body>
+<div class="frame" style="padding-bottom:72px">
+  <div class="kicker">The loop</div>
+  <h2 style="margin-top:12px">Six phases. Only phase 5 touches the skill.</h2>
+  <div class="steps">
+    <div class="step"><div class="n">01</div><h4>Static audit</h4><p>Frontmatter, scope, rule reasons, contradictions between table rows and rules.</p></div>
+    <div class="step"><div class="n">02</div><h4>Eval set</h4><p>Should, shouldn't, borderline, pressure. Checklist audited against every row.</p></div>
+    <div class="step"><div class="n">03</div><h4>Baseline</h4><p>Fresh-context trigger runs. 3 blind judges per output. Noise floor.</p></div>
+    <div class="step hold"><div class="n">04</div><h4>Hold-out</h4><p>Unseen lines, written before any edit. Locked until the end.</p></div>
+    <div class="step loop"><div class="n">05</div><h4>One change</h4><p>Classify every lost point. One edit, approved. Re-measure. Gain, no effect or revert.</p></div>
+    <div class="step"><div class="n">06</div><h4>Verify</h4><p>Run the hold-out once. Equal score means the gain generalizes.</p></div>
+  </div>
+  <div class="arc"><div></div><div></div><div class="bar"><span>re-measure · max 3 rounds</span></div></div>
+</div>
+</body></html>

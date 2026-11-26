@@ -1,0 +1,47 @@
+<!doctype html><html><head><meta charset="utf-8"><link rel="stylesheet" href="base.css">
+<style>
+.chart { margin-top: 36px; display: grid; grid-template-columns: 60px 1fr; gap: 0 16px; }
+.axis { display: flex; flex-direction: column; justify-content: space-between; height: 300px; font-family: "JetBrains Mono", monospace; font-size: 13px; color: var(--dim); text-align: right; }
+.plot { position: relative; height: 300px; border-left: 1px solid var(--line); border-bottom: 1px solid var(--line); display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; padding: 0 34px; align-items: end; }
+.band { position: absolute; left: 0; right: 0; background: rgba(242,193,78,.09); border-top: 1px dashed rgba(242,193,78,.55); border-bottom: 1px dashed rgba(242,193,78,.55); }
+.band em { position: absolute; left: 10px; bottom: calc(100% + 6px); font-style: normal; font-family: "JetBrains Mono", monospace; font-size: 12px; color: var(--noise); }
+.col { position: relative; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; height: 100%; }
+.b { width: 100%; border-radius: 10px 10px 0 0; background: linear-gradient(180deg, rgba(124,227,139,.55), rgba(124,227,139,.15)); border: 1px solid rgba(124,227,139,.6); border-bottom: none; }
+.b.h { background: repeating-linear-gradient(135deg, rgba(124,227,139,.5) 0 8px, rgba(124,227,139,.2) 8px 16px); }
+.v { font-family: "JetBrains Mono", monospace; font-size: 20px; font-weight: 700; margin-bottom: 8px; }
+.labels { grid-column: 2; display: grid; grid-template-columns: repeat(5, 1fr); gap: 34px; padding: 14px 34px 0; }
+.labels div { text-align: center; font-size: 15px; color: var(--text); line-height: 1.35; }
+.labels small { display: block; color: var(--dim); font-family: "JetBrains Mono", monospace; font-size: 12px; margin-top: 4px; }
+.note { margin-top: 26px; font-size: 16px; color: var(--dim); max-width: 1050px; line-height: 1.5; }
+.note b { color: var(--text); font-weight: 600; }
+</style></head><body>
+<div class="frame">
+  <div class="kicker">Worked example · sikayet-cevabi</div>
+  <h2 style="margin-top:12px">Average checklist score per draft (out of 5)</h2>
+  <div class="chart">
+    <div class="axis"><span>5.0</span><span>4.5</span><span>4.0</span><span>3.5</span><span>3.0</span></div>
+    <div class="plot" id="p"></div>
+    <div class="labels">
+      <div>Round 0<small>31/40 · trig 16/16</small></div>
+      <div>Round 1<small>33/40 · trig 16/16</small></div>
+      <div>Round 0b<small>checklist fixed · 35/40</small></div>
+      <div>Round 1b<small>checklist fixed · 36/40</small></div>
+      <div>Hold-out<small>unseen · 23/25 · 10/10</small></div>
+    </div>
+  </div>
+  <p class="note"><b>Read it honestly:</b> the jump from round 1 to 0b is a measurement fix (a checklist item contradicted the skill), not a skill gain. The one skill edit landed inside the judge-noise band. The hold-out matched the visible set, so nothing overfit.</p>
+</div>
+<script>
+const vals = [3.875, 4.125, 4.375, 4.5, 4.6], lo = 3, hi = 5, H = 300;
+const y = v => (v - lo) / (hi - lo) * H;
+const p = document.getElementById('p');
+const band = document.createElement('div'); band.className = 'band';
+band.style.bottom = y(4.25) + 'px'; band.style.height = (y(4.5) - y(4.25)) + 'px';
+band.innerHTML = '<em>noise band: round 0b ± 1 point over 8 drafts</em>'; p.appendChild(band);
+vals.forEach((v, i) => {
+  const c = document.createElement('div'); c.className = 'col';
+  c.innerHTML = `<div class="v">${v.toFixed(2)}</div><div class="b ${i===4?'h':''}" style="height:${y(v)}px"></div>`;
+  p.appendChild(c);
+});
+</script>
+</body></html>
