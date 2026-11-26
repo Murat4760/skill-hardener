@@ -16,14 +16,14 @@ pre { font-family: "JetBrains Mono", monospace; font-size: 15px; line-height: 1.
   <div class="kicker">What an audit finds</div>
   <h2 style="margin-top:12px">A skill that contradicts itself, and a checklist that contradicts the skill</h2>
   <div class="term">
-    <div class="bar"><i></i><i></i><i></i><span>HARDEN_REPORT.md · phase 1–2 · sikayet-cevabi</span></div>
+    <div class="bar"><i></i><i></i><i></i><span>HARDEN_REPORT.md · phase 1–2 · complaint-reply skill (translated)</span></div>
 <pre><span class="k">## Contradiction</span>  <span class="c">rule ↔ table row</span>
-Rule:   "Çözüm ilk cümlede olur"   <span class="c">(solution in the first sentence)</span>
-Row:    Kargo gecikmesi → first sentence = tracking link   <span class="r">✕ not a solution</span>
-<span class="del">- | Kargonun takip adresinden izlenebileceği, adres ve takip numarasıyla söylenir |</span><span class="add">+ | Siparişin kargo firmasıyla birlikte takip edildiği ve gelişme olunca e-postayla yazılacağı söylenir, takip adresi ve numarası aynı cümlede verilir |</span>
+Rule:   "The solution comes in the first sentence"
+Row:    Shipping delay → first sentence = tracking link   <span class="r">✕ not a solution</span>
+<span class="del">- | Say the parcel can be followed at the tracking address, giving address and tracking number |</span><span class="add">+ | Say we are tracking the order with the carrier and will email when there is news; give the tracking address and number in the same sentence |</span>
 <span class="k">## Measurement defect</span>  <span class="c">checklist ↔ table row</span>
-M1: "İlk cümlesi çözümü ya da kararı söylüyor mu?"
-Row:    Eksik bilgi → first sentence must ASK for the order number   <span class="y">~ correct output fails M1</span>
+M1: "Does the first sentence state the solution or decision?"
+Row:    Missing info → first sentence must ASK for the order number   <span class="y">~ correct output fails M1</span>
 Fix the checklist with the user before the baseline, never mid-round.
 
 <span class="k">## Eval set tell</span>
