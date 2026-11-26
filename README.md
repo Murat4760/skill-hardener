@@ -4,7 +4,7 @@
 
 **An agent skill that hardens other agent skills.** Point it at any `SKILL.md` and it audits it, builds an eval set designed to break it, measures it with blind judges, changes one thing at a time, and confirms the result on a hold-out set the skill never saw.
 
-Works with Claude Code, Codex CLI and Antigravity. MIT licensed.
+Works with Claude Code, Codex CLI and Antigravity. MIT licensed. Born at the [Komünite](https://komunite.com.tr) *Skill Lab* workshop in Istanbul. See [Acknowledgements](#acknowledgements).
 
 > A skill that only *reads* well is not hardened. A skill whose score went up by more than the noise, on cases it could not see, is.
 
@@ -109,6 +109,12 @@ docs/                         images and the project page
 - Simulated trigger tests flatter the description. Measure triggering in a real headless session where you can.
 - A full loop costs dozens of model calls per round. Phase 1 alone is cheap and catches most structural defects.
 
+## Acknowledgements
+
+This project exists because of **[Komünite](https://komunite.com.tr)** and their *Skill Lab: Write, Test, Improve* workshop (Komünite Space, Claude Community Istanbul, 26 November 2026). The method here (do the work, turn it into a skill, build an eval set, measure, improve one thing at a time, then check on a hidden set) comes from their workshop. So does the reference skill `sikayet-cevabi`, which was written during the event. skill-hardener packages that process as a reusable skill and adds what we learned running it: multiple judges, a noise floor and a checklist-vs-skill audit.
+
+Thank you to the Komünite team and the Claude Community Istanbul for a hands-on evening that taught how to make skills measurably better, not just better-sounding.
+
 ## License
 
-[MIT](LICENSE). The worked example's skill was written at the *Skill Lab: Write, Test, Improve* workshop (Claude Community Istanbul, 26 November 2026); its shop, customers and orders are fictional.
+[MIT](LICENSE). The worked example's shop, customers and orders are fictional, as in the workshop.

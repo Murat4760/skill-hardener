@@ -1,6 +1,6 @@
 # Worked example: `sikayet-cevabi` (complaint reply)
 
-The reference skill skill-hardener was built and tested on. It drafts replies to customer complaint emails for **Tezgâh**, a fictional Turkish kitchenware shop. It was written during the *Skill Lab: Write, Test, Improve* workshop (Claude Community Istanbul, 26 November 2026). The shop, customers and orders are all made up.
+The reference skill skill-hardener was built and tested on. It drafts replies to customer complaint emails for **Tezgâh**, a fictional Turkish kitchenware shop. It was written during [Komünite](https://komunite.com.tr)'s *Skill Lab: Write, Test, Improve* workshop (Komünite Space, Claude Community Istanbul, 26 November 2026), following the workshop's own steps and scenario. Thanks to Komünite for the event, the scenario and the method. The shop, customers and orders are all made up.
 
 The working files are in Turkish because the skill is. **Read the English translation: [SKILL.en.md](SKILL.en.md).**
 
