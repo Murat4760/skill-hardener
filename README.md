@@ -40,7 +40,7 @@ The three findings above come from the real worked example. They are typical: a 
 
 ## Worked example
 
-[`examples/sikayet-cevabi`](examples/sikayet-cevabi) is a Turkish customer-support skill (fictional shop, fictional customers), hardened end to end with 16 eval lines, 10 hold-out lines and 60+ judge calls.
+[`examples/sikayet-cevabi`](examples/sikayet-cevabi) is the reference skill: a Turkish customer-support skill (fictional shop, fictional customers) that drafts complaint replies. It was hardened end to end with 16 eval lines, 10 hold-out lines and 60+ judge calls. The example page explains **how the skill works, how it was hardened and what improved**, with before/after drafts, and [SKILL.en.md](examples/sikayet-cevabi/SKILL.en.md) is the full English translation.
 
 <p align="center"><img src="docs/assets/rounds.png" alt="Average checklist score per draft across rounds and hold-out" width="100%"></p>
 
